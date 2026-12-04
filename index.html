@@ -76,7 +76,8 @@ nav.solid{background:rgba(239,236,230,.86);backdrop-filter:blur(10px)}
 .links a{opacity:.75}.links a:hover{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--papel);padding:13px 22px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
 .btn:hover{background:var(--azul);transform:translateY(-2px)}
-.btn .d{width:8px;height:8px;border-radius:50%;background:#53E08A;box-shadow:0 0 0 3px rgba(83,224,138,.25)}
+.btn svg{width:18px;height:18px;transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.btn.grande{padding:18px 30px;font-size:17px}
 
 /* HERO */
 .hero{height:190vh;position:relative}
@@ -91,6 +92,11 @@ nav.solid{background:rgba(239,236,230,.86);backdrop-filter:blur(10px)}
 .lw{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .lw .txt{transform-origin:var(--ox) var(--oy);transform:scale(1.09)}
 #oculos{position:absolute;left:0;top:0;width:var(--gw);will-change:transform;filter:drop-shadow(0 30px 30px rgba(20,16,10,.18));pointer-events:none}
+.stage{cursor:zoom-in}.stage.perto{cursor:zoom-out}
+.zoom{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--papel);padding:15px 24px;border-radius:99px;font-weight:600;font-size:16px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:background .2s,transform .2s;opacity:0;animation:aparece .6s 2s forwards}
+.zoom:hover{background:var(--azul);transform:translateX(-50%) translateY(-2px)}
+.zoom svg{width:20px;height:20px}
+@keyframes aparece{to{opacity:1}}
 .hero-pe{position:absolute;left:40px;right:40px;bottom:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:15px;color:var(--cinza)}
 .hero-pe p{max-width:330px}
 .hero-pe b{color:var(--tinta);font-weight:600}
@@ -110,13 +116,14 @@ h2{font:900 clamp(44px,6.4vw,104px)/.92 'Archivo';font-stretch:112%;letter-spaci
 h2 .serif{text-transform:none;color:var(--azul)}
 
 /* PROVADOR */
-.prov{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center;max-width:1360px;margin:0 auto}
+.prov{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:start;max-width:1360px;margin:0 auto}
 .prov-vis{background:#E4DFD6;border-radius:28px;aspect-ratio:1.25;display:grid;place-items:center;position:relative;overflow:hidden}
 .prov-vis svg{width:84%;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
 .prov-vis .nome{position:absolute;left:28px;bottom:24px;font:800 15px 'Archivo';font-stretch:112%;text-transform:uppercase;letter-spacing:.04em}
 .prov-vis .preco{position:absolute;right:28px;bottom:24px;font-weight:600}
-.prov p.sub{color:var(--cinza);font-size:19px;max-width:440px;margin:22px 0 34px}
-.formas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.prov p.sub{color:var(--cinza);font-size:19px;max-width:440px;margin:22px 0 0}
+.prov>div:first-child{position:sticky;top:120px}
+.formas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 18px}
 .formas button{border:1.5px solid var(--linha);border-radius:16px;padding:14px 8px 10px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
 .formas button svg{width:100%;height:34px}
 .formas button.on,.formas button:hover{border-color:var(--tinta);background:#fff}
@@ -162,6 +169,8 @@ footer{padding:30px 40px;display:flex;justify-content:space-between;color:var(--
   .hero{height:170vh}
   .hero-pe{left:18px;right:18px;bottom:22px;flex-direction:column;align-items:flex-start}
   .dica{display:none}
+  .zoom{bottom:auto;top:84px;font-size:14px;padding:12px 18px;white-space:nowrap}
+  .prov>div:first-child{position:static}
   section{padding:90px 18px}
   .prov,.loja{grid-template-columns:1fr;gap:34px}
   .look{grid-template-columns:1fr 1fr}.look figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/5}
@@ -176,7 +185,7 @@ footer{padding:30px 40px;display:flex;justify-content:space-between;color:var(--
 <nav id="nav">
   <a class="logo" href="#"><i></i>ÍRIS</a>
   <div class="links"><a href="#armacoes">Armações</a><a href="#look">Coleção</a><a href="#exame">Exame de vista</a><a href="#loja">Loja</a></div>
-  <a class="btn" href="#exame" data-wa="Oi! Quero agendar um exame de vista na Íris."><span class="d"></span>Agendar exame</a>
+  <a class="btn" href="#exame" data-wa="Oi! Quero agendar um exame de vista na Íris.">Agendar exame<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </nav>
 
 <header class="hero" id="hero">
@@ -185,6 +194,7 @@ footer{padding:30px 40px;display:flex;justify-content:space-between;color:var(--
     <div class="lw" id="lw1"><div class="txt" aria-hidden="true"><div class="l">Veja o</div><div class="l">mundo <em>em</em></div><div class="l">alta def.</div></div></div>
     <div class="lw" id="lw2"><div class="txt"><h1 class="l">Veja o</h1><div class="l">mundo <em>em</em></div><div class="l">alta def.</div></div></div>
     <svg id="oculos" viewBox="0 0 640 230"></svg>
+    <button class="zoom" id="zoom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span>Clique para ver melhor</span></button>
     <div class="hero-pe">
       <p><b>Ótica Íris, Batel.</b> Armações escolhidas a dedo, lentes prontas rápido e exame de vista com optometrista.</p>
       <div class="dica"><span>↓</span>Role para focar</div>
@@ -203,11 +213,13 @@ footer{padding:30px 40px;display:flex;justify-content:space-between;color:var(--
       <div class="kick">Provador</div>
       <h2>Ache a sua <span class="serif">cara.</span></h2>
       <p class="sub">Escolha um formato e uma cor. Separamos as armações parecidas pra você provar na loja, sem compromisso.</p>
+    </div>
+    <div class="rv">
+      <div class="prov-vis"><svg id="prov" viewBox="0 0 640 230"></svg><span class="nome" id="pnome"></span><span class="preco" id="ppreco"></span></div>
       <div class="formas" id="formas"></div>
       <div class="cores" id="cores"></div>
-      <div style="margin-top:34px"><a class="btn" href="#" id="reservar"><span class="d"></span>Separar pra provar</a></div>
+      <div style="margin-top:28px"><a class="btn grande" href="#" id="reservar">Separar pra provar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="prov-vis rv"><svg id="prov" viewBox="0 0 640 230"></svg><span class="nome" id="pnome"></span><span class="preco" id="ppreco"></span></div>
   </div>
 </section>
 
@@ -317,7 +329,9 @@ lw2.style.webkitMaskImage=lw2.style.maskImage=maskUrl(R0);
 let W,H,GW,GH,mob;
 function medir(){W=innerWidth;H=innerHeight;mob=W<820;GW=mob?Math.min(W*.92,520):Math.min(W*.5,780);GH=GW*230/640;stage.style.setProperty('--gw',GW+'px')}
 medir();addEventListener('resize',medir);
-let mx=.5,my=.5,gx=null,gy=null,t0=performance.now();
+let mx=.5,my=.5,gx=null,gy=null,t0=performance.now(),z=0,zt=0;
+function alterna(){zt=zt?0:1;stage.classList.toggle('perto',!!zt);$('#zoom span').textContent=zt?'Clique para afastar':'Clique para ver melhor'}
+stage.addEventListener('click',e=>{e.preventDefault();alterna()});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W;my=e.clientY/H}});
 const ease=t=>1-Math.pow(1-t,4);
 function quadro(now){
@@ -328,17 +342,22 @@ function quadro(now){
   const intro=ease(Math.min(1,Math.max(0,(t-.35)/1.5)));
   let tx=W/2,ty=H*.47;
   if(mob){tx=W/2+Math.sin(t*.7)*W*.07*intro;ty=H*.47+Math.sin(t*.9)*H*.05}
-  else{tx=W/2+(mx-.5)*W*.32;ty=H*.47+(my-.5)*H*.22}
+  else{tx=W/2+(mx-.5)*W*(.32+z*.25);ty=H*.47+(my-.5)*H*(.22+z*.2)}
   tx+=Math.sin(s*Math.PI)*W*(mob?.04:.18); ty+=s*H*.06;
   tx=tx*intro+(W*1.5)*(1-intro);
   const rot=(1-intro)*-16;
   if(gx===null){gx=tx;gy=ty}
   gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;
-  const x=gx-GW/2,y=gy-GH/2;
-  oc.style.transform=`translate(${x}px,${y}px) rotate(${rot+(gx-tx)*-.01}deg)`;
-  const ms=`${GW}px ${GH}px`,mp=`${x}px ${y}px`;
+  z+=(zt-z)*.08;
+  const G=GW*(1+z*(mob?.75:1.25)),GHz=G*230/640;
+  oc.style.width=G+'px';
+  const x=gx-G/2,y=gy-GHz/2;
+  oc.style.transform=`translate(${x}px,${y}px) rotate(${(rot+(gx-tx)*-.01)*(1-z)}deg)`;
+  oc.style.filter=`drop-shadow(0 ${30+z*30}px ${30+z*30}px rgba(20,16,10,${.18+z*.12}))`;
+  $('#tA').style.filter=`blur(${11+z*5}px)`;
+  const ms=`${G}px ${GHz}px`,mp=`${x}px ${y}px`;
   for(const [el,cx] of [[lw1,LX],[lw2,RX]]){el.style.webkitMaskSize=el.style.maskSize=ms;el.style.webkitMaskPosition=el.style.maskPosition=mp;
-    const k=GW/640;el.firstElementChild.style.setProperty('--ox',(x+cx*k)+'px');el.firstElementChild.style.setProperty('--oy',(y+CY*k)+'px')}
+    const k=G/640,f=el.firstElementChild;f.style.setProperty('--ox',(x+cx*k)+'px');f.style.setProperty('--oy',(y+CY*k)+'px');f.style.transform=`scale(${1.09+z*.08})`}
   requestAnimationFrame(quadro);
 }
 requestAnimationFrame(quadro);
