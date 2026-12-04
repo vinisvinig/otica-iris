@@ -164,12 +164,12 @@ footer{padding:30px 40px;display:flex;justify-content:space-between;color:var(--
 .toast.on{transform:translate(-50%,0)}
 
 @media (max-width:820px){
-  nav{padding:16px 18px}.links{display:none}.btn{padding:11px 16px;font-size:14px}
+  nav{padding:calc(24px + env(safe-area-inset-top)) 18px 14px}.links{display:none}.btn{padding:11px 16px;font-size:14px}
   .txt .l{font-size:16.5vw;line-height:.95}
   .hero{height:170vh}
   .hero-pe{left:18px;right:18px;bottom:22px;flex-direction:column;align-items:flex-start}
   .dica{display:none}
-  .zoom{bottom:auto;top:84px;font-size:14px;padding:12px 18px;white-space:nowrap}
+  .zoom{bottom:132px;font-size:14px;padding:12px 18px;white-space:nowrap}
   .prov>div:first-child{position:static}
   section{padding:90px 18px}
   .prov,.loja{grid-template-columns:1fr;gap:34px}
